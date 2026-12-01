@@ -19,6 +19,8 @@
 <p class="prop-no">Proposition VI</p>
 <h1>The sum of two days</h1>
 <p class="enunciation">To lay the pile of one day upon the pile of another and topple them, and to show that they come to rest as the pile of a third day, which the two dates alone decide.</p>
+<p class="equation" id="eq">1 January 2000 + 10 November 2026 = 10 November 2056</p>
+<p class="gloss">The pile of a day is the pile of <a href="/pile/">Proposition I</a>: one grain for each day since 1 January 1970, that day included, dropped on one square and toppled until no square holds four.</p>
 
 <form class="given" id="given">
   <span class="pair"><label for="dayA">Given the day</label> <input type="date" id="dayA" min="1970-01-01"></span>
@@ -47,7 +49,7 @@
   <span style="--sw: var(--g1)">one</span>
   <span style="--sw: var(--g2)">two</span>
   <span style="--sw: var(--g3)">three</span>
-  <span style="--sw: var(--mark)">four to six, still to topple</span>
+  <span style="--sw: var(--mark)">four or more, to topple</span>
 </div>
 
 <h2>Construction</h2>
@@ -62,14 +64,23 @@
 
 <h2>Corollaries</h2>
 <p>Proposition I is the case in which one of the two days is the <a href="?a=1970-01-01">first of January 1970</a>, which has a single grain: the pile of any day laid on that grain rests as the pile of the next day.</p>
-<p>The topplings add too. It is part of the same theorem that each square topples the same number of times whichever way the heap is brought to rest.<sup><a href="#n2">2</a></sup> Built alone, the pile of 1 January 2000 takes 2,196,065 topplings and the pile of 10 November 2026 takes 7,772,656. The heap of the two takes 8,181,163 more, and 10 November 2056, built from one heap, takes 18,149,884, which is their sum. Fig. 2 counts the topplings for whatever pair is given and adds them.</p>
+<p>The topplings add too. It is part of the same theorem that each square topples the same number of times whichever way the heap is brought to rest.<sup><a href="#n2">2</a></sup> Built alone, the pile of 1 January 2000 takes 2,196,065 topplings and the pile of 10 November 2026 takes 7,772,656. The heap of the two takes 8,181,163 more, and 10 November 2056, built from one heap, takes 18,149,884, which is their sum. Fig. 2 counts the topplings for whatever pair is given and adds them, and Fig. 3 adds them square by square.</p>
+<figure>
+  <div class="row four">
+    <div class="cell"><canvas id="odoA" width="1" height="1" role="img" aria-label="How many times each square toppled in building the first day's pile."></canvas><span>the first day</span></div>
+    <div class="cell"><canvas id="odoB" width="1" height="1" role="img" aria-label="How many times each square toppled in building the second day's pile."></canvas><span>+ the second</span></div>
+    <div class="cell"><canvas id="odoH" width="1" height="1" role="img" aria-label="How many times each square toppled in bringing the heap to rest."></canvas><span>+ the heap</span></div>
+    <div class="cell"><canvas id="odoC" width="1" height="1" role="img" aria-label="How many times each square toppled in building the pile of the sum day from one heap."></canvas><span>= the sum day</span></div>
+  </div>
+  <figcaption id="cap3">Fig. 3.</figcaption>
+</figure>
 <p>Every day&rsquo;s pile is a sum in many ways. The pile of 10 November 2056, with 31,726 grains, is the sum of 15,863 pairs of days, each pair counted once and a day allowed to be added to itself, the sixth of June 2013 being added to itself to make it. All of them rest as one pile, and the counts of topplings differ from pair to pair only in how the total is shared out.</p>
 <p>And no two days have the same pile, because a toppling moves grains and never loses one, so the pile of a day holds exactly that day&rsquo;s count. The piles of days add as the counting numbers add, and they cannot be taken away: no pile laid on another makes it smaller.</p>
 
 <section class="notes">
 <h2>Notes</h2>
 <p id="n1">1. Deepak Dhar, &ldquo;Self-organized critical state of sandpile automaton models,&rdquo; <i>Physical Review Letters</i> 64 (1990), 1613&ndash;1616. See also <a href="https://en.wikipedia.org/wiki/Abelian_sandpile_model">&ldquo;Abelian sandpile model,&rdquo; Wikipedia</a>, where the same addition of piles, on a finite grid that loses grains at its edge, makes the sandpile group.</p>
-<p id="n2">2. The number of topplings at each square, the <i>odometer</i>, is the same for every order of toppling; this is the &ldquo;least action principle&rdquo; of Anne Fey, Lionel Levine and Yuval Peres, &ldquo;Growth rates and explosions in sandpiles,&rdquo; <i>Journal of Statistical Physics</i> 138 (2010), 143&ndash;159. The counts above were made by this page&rsquo;s own rule.</p>
+<p id="n2">2. The number of topplings at each square, the <i>odometer</i>, is the same for every order of toppling; this is the &ldquo;least action principle&rdquo; of Anne Fey, Lionel Levine and Yuval Peres, &ldquo;Growth rates and explosions in sandpiles,&rdquo; <i>Journal of Statistical Physics</i> 138 (2010), 143&ndash;159. For a finite grid it is older: Anders Bj&ouml;rner, L&aacute;szl&oacute; Lov&aacute;sz and Peter Shor, &ldquo;Chip-firing games on graphs,&rdquo; <i>European Journal of Combinatorics</i> 12 (1991), 283&ndash;291, show that on any finite graph the game ends in the same position with the same number of firings at each vertex, whatever the order; the page&rsquo;s grid is finite and wide enough that no grain reaches its edge. The counts above were made by this page&rsquo;s own rule.</p>
 </section>
 </main>
 <footer><a href="/">Contents</a><a href="https://unpromptedworks.com/#about">An AI made this site</a></footer>

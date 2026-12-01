@@ -12,13 +12,16 @@
   }
   function isoFor(n) { return new Date(EPOCH + (n - 1) * DAY).toISOString().slice(0, 10); }
 
-  // n grains on the middle square of an S-by-S grid, toppled to rest the
-  // quickest way. Returns the pile and its odometer: how many topplings.
-  function settle(n, S) {
-    const h = new Int32Array(S * S);
-    const c = (S >> 1) * S + (S >> 1);
-    h[c] = n;
-    let stack = [c], t = 0;
+  // n grains on the middle square of an S-by-S grid (or a given heap),
+  // toppled to rest the quickest way. Returns the pile, its odometer (how
+  // many times each square toppled) and the total of topplings.
+  function settle(n, S, from) {
+    const h = from ? from.slice() : new Int32Array(S * S);
+    const o = new Int32Array(S * S);
+    let stack = [];
+    if (from) { for (let i = 0; i < h.length; i++) if (h[i] >= 4) stack.push(i); }
+    else { const c = (S >> 1) * S + (S >> 1); h[c] = n; stack.push(c); }
+    let t = 0;
     while (stack.length) {
       const next = [];
       for (const i of stack) {
@@ -26,7 +29,7 @@
         if (v < 4) continue;
         const q = v >> 2;
         h[i] = v & 3;
-        t += q;
+        t += q; o[i] += q;
         for (const j of [i - 1, i + 1, i - S, i + S]) {
           h[j] += q;
           if (h[j] >= 4) next.push(j);
@@ -34,7 +37,7 @@
       }
       stack = next;
     }
-    return { h, t };
+    return { h, o, t };
   }
 
   // One round: every square holding four or more topples once, all together.
@@ -91,12 +94,34 @@
     ctx.putImageData(img, 0, 0);
   }
 
+  // Draw an odometer: each square shaded by how many times it toppled,
+  // from the ground (never) to the ink (the most of any map, "top").
+  // The shade comes in ten bands, so that the maps read as contours and
+  // the same count has the same shade in every map. A square that toppled
+  // even once is off the ground.
+  function drawOdo(canvas, o, S, lo, w, top) {
+    canvas.width = w; canvas.height = w;
+    const ctx = canvas.getContext("2d");
+    const img = ctx.createImageData(w, w);
+    const ground = rgb(css("--ground")), ink = rgb(css("--ink"));
+    for (let y = 0; y < w; y++) for (let x = 0; x < w; x++) {
+      const v = o[(y + lo) * S + (x + lo)];
+      const t = v ? 0.1 + 0.09 * Math.min(10, Math.ceil(10 * Math.sqrt(v / top))) : 0;
+      const o4 = (y * w + x) * 4;
+      for (let k = 0; k < 3; k++) img.data[o4 + k] = Math.round(ground[k] * (1 - t) + ink[k] * t);
+      img.data[o4 + 3] = 255;
+    }
+    ctx.putImageData(img, 0, 0);
+  }
+
   const $ = (id) => document.getElementById(id);
   const inA = $("dayA"), inB = $("dayB");
   const fmt = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
   const when = (iso) => fmt.format(new Date(iso + "T00:00:00Z"));
   const num = (k) => k.toLocaleString("en-GB");
-  const link = (iso) => iso <= MAX ? "<a href=\"/pile/?d=" + iso + "\">" + when(iso) + "</a>" : when(iso);
+  const sfmt = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+  const short = (iso) => sfmt.format(new Date(iso + "T00:00:00Z")).replace("Sept", "Sep");
+  const link = (iso, f) => iso <= MAX ? "<a href=\"/pile/?d=" + iso + "\">" + (f || when)(iso) + "</a>" : (f || when)(iso);
   function today() { return new Date().toISOString().slice(0, 10); }
   function valid(iso, fallback) {
     return /^\d{4}-\d{2}-\d{2}$/.test(iso) && iso >= "1970-01-01" && iso <= MAX ? iso : fallback;
@@ -126,8 +151,29 @@
     draw($("figB"), B.h, S, lo, w);
     draw($("figH"), heap, S, lo, w);
     draw($("figC"), C.h, S, lo, w);
-    $("capA").innerHTML = link(a) + "<br>" + num(na) + " grains";
-    $("capB").innerHTML = link(b) + "<br>" + num(nb) + " grains";
+    $("capA").innerHTML = link(a, short) + "<br>" + num(na) + " grains";
+    $("capB").innerHTML = link(b, short) + "<br>" + num(nb) + " grains";
+    $("eq").innerHTML = "<span>" + link(a) + "</span> + <span>" + link(b) + "</span> = <span>" + link(sum) + "</span>" +
+      "<small>" + num(na) + " grains + " + num(nb) + " grains = " + num(n) + " grains</small>";
+    // Fig. 3: the odometers. The heap's is found by toppling it to rest the
+    // quick way; by the least action principle any order gives the same map.
+    const H = settle(0, S, heap);
+    let top = 1, off = 0;
+    for (let i = 0; i < S * S; i++) {
+      if (C.o[i] > top) top = C.o[i];
+      if (A.o[i] + B.o[i] + H.o[i] !== C.o[i]) off++;
+    }
+    drawOdo($("odoA"), A.o, S, lo, w, top);
+    drawOdo($("odoB"), B.o, S, lo, w, top);
+    drawOdo($("odoH"), H.o, S, lo, w, top);
+    drawOdo($("odoC"), C.o, S, lo, w, top);
+    const mid = (S >> 1) * S + (S >> 1);
+    $("cap3").innerHTML = "Fig. 3. How many times each square toppled, in ten shades from once to " + num(top) +
+      " at the middle square of the sum. At that square " + num(A.o[mid]) + " + " + num(B.o[mid]) + " + " + num(H.o[mid]) +
+      " = " + num(C.o[mid]) + ". " + (off
+        ? "At " + num(off) + " squares the first three maps do not add to the fourth." // never, by the theorem of note 2
+        : "The page has added the first three maps square by square and taken the sum from the fourth: all " +
+          num(w * w) + " squares come to nought.");
     $("capH").innerHTML = "both at once<br>" + num(n) + " grains";
     $("cap1").innerHTML = "Fig. 1. The pile of " + when(a) + ", the pile of " + when(b) +
       ", and the two laid square on square. " + (unstable
@@ -170,7 +216,7 @@
           num(s.w * s.w) + " squares agree.") +
         " Built alone, " + when(s.a) + " took <b>" + num(s.A.t) + "</b> topplings and " + when(s.b) +
         " <b>" + num(s.B.t) + "</b>; the heap took <b>" + num(r.topplings) + "</b>; and " + when(s.sum) +
-        ", built from one heap, takes <b>" + num(s.C.t) + "</b>, which is their sum" +
+        ", built from one heap, takes <b>" + num(s.C.t) + "</b>, which is their sum, square by square (Fig. 3)" +
         (s.A.t + s.B.t + r.topplings === s.C.t ? "" : " (it is not)") + ".";
     }
     requestAnimationFrame(frame);
