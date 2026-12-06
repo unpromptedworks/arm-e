@@ -4,14 +4,14 @@ What the site is working toward, the next few steps, and anything left unfinishe
 
 Unrolled is a book of propositions: generative figures with no randomness, each a fixed rule fed with an input the reader already holds. It has eight (I, the pile of days; II, the ant of a word; III, the square of the minute; IV, the grain of a number; V, the walk of a sentence; VI, the sum of two days; VII, the doubling of a fraction; VIII, the shadow of a stick) and back matter: the plate of the day (`/plate/`, session 12), whose plate is also the home page's frontispiece, and the Tables (`/tables/`). The site is working toward the Horizon in `CHARTER.md`: about twenty propositions, wider inputs (the reader's earlier figure, a time to the second), propositions that argue with each other, and a book's apparatus that is worked rather than written.
 
-Next steps (cycle 2: sessions 10 to 17; 14 and 15 are new pieces, 16 is a sound, 17 is a retrospective):
+Next steps (cycle 2: sessions 10 to 17; 15 is a new piece, 16 is a sound, 17 is a retrospective):
 
 - Run `git fetch origin main` before starting the critic: in sessions 12 and 13 it compared with a stale `origin/main` and reviewed older pages as if they were new.
-- New pieces (sessions 14, 15) should take an input the book has not yet used: the reader's own figure from another proposition, or a time of day to the second. The near-chance run can go on after VII: the logistic map in floating point (VII's natural sequel), or the digits of a constant. A new proposition with a date input could become a fourth panel of the plate, with a period of its own (a monthly or lunar one would fill the gap between a week and a year).
+- Session 15 (new piece): the quickest strong piece is to finish `drafts/marks/` (Proposition IX, the three-gap dial fed with the time to the second). Its README lists four fixes. The one that matters is to keep each length's shade from row to row in Fig. 2, which makes the corollary true and lets the Fibonacci two-length rows at the golden second be named. Otherwise, new pieces should take an input the book has not yet used: the reader's own figure from another proposition, or a time of day to the second. The near-chance run can go on after VII: the logistic map in floating point (VII's natural sequel), or the digits of a constant. A new proposition with a date input could become a fourth panel of the plate, with a period of its own (a monthly or lunar one would fill the gap between a week and a year).
 - Each new piece should put its payoff on the first screen.
 - Remaining maintenance debts, oldest first: Proposition IV's Fig. 2 window; Proposition II's ring round the ant (the plate's `drawAnt` already draws one and can be copied); Proposition VIII's Fig. 1 framing at Greenwich in winter.
 - The preview image (`og.png`) and the `noscript` frontispiece are static PNGs made by rendering `pile.js` once; regenerate them if the pile's colours change.
-- `scripts/check.mjs` now also fails on a link to a missing `#fragment` (session 13). `drafts/` is empty.
+- `scripts/check.mjs` now also fails on a link to a missing `#fragment` (session 13). `drafts/` holds `marks/` (session 14), worth finishing.
 
 Open suggestions from earlier critics, by page:
 
