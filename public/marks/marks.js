@@ -96,7 +96,7 @@
   function drawRows(canvas, step, last, here) {
     const dpr = Math.min(3, window.devicePixelRatio || 1);
     const W = Math.round((canvas.clientWidth || 600) * dpr);
-    const rows = last - 1, rh = Math.max(Math.round(3 * dpr), Math.round(W / rows));
+    const rows = last - 1, rh = Math.max(Math.round(3 * dpr), Math.min(Math.round(14 * dpr), Math.round(W / rows)));
     const H = rows * rh;
     canvas.width = W; canvas.height = H;
     const ctx = canvas.getContext("2d");
@@ -104,10 +104,10 @@
     const X = (p) => Math.round((p / DAY) * W);
     const shades = { "--g1": css("--g1"), "--g2": css("--g2"), "--g3": css("--g3") };
     const ground = css("--ground"), mark = css("--mark");
-    let three = 0, two = 0;
+    let three = 0, two = 0; const twos = [];
     for (let n = 2; n <= last; n++) {
       const d = dial(step, n), y = (n - 2) * rh, h = n === here ? rh : rh - (rh > 3 ? 1 : 0);
-      if (d.lens.length === 3) three++; else if (d.lens.length === 2) two++;
+      if (d.lens.length === 3) three++; else if (d.lens.length === 2) { two++; twos.push(n); }
       d.order.forEach((p, i) => {
         ctx.fillStyle = shades[shade(d.arcs[i], d.lens)];
         const x0 = X(p), x1 = X(Math.min(DAY, p + d.arcs[i]));
@@ -124,7 +124,7 @@
       const y = (here - 2) * rh, t = Math.max(1, Math.round(dpr));
       ctx.fillRect(0, y - t, W, t); ctx.fillRect(0, y + rh, W, t);
     }
-    return { three, two, rh };
+    return { three, two, twos, rh };
   }
 
   const form = document.getElementById("given");
@@ -150,8 +150,10 @@
     if (+nIn.value !== n) nIn.value = n;
 
     const d = drawDial(c1, step, n, q);
-    const r = drawRows(c2, step, last, n);
-    rowH = r.rh; lastRows = last;
+    const flat = q < 3;
+    c2.style.display = flat ? "none" : "";
+    const r = flat ? null : drawRows(c2, step, last, n);
+    if (r) { rowH = r.rh; lastRows = last; }
 
     // Fig. 1's caption
     const t = hms(step);
@@ -175,10 +177,14 @@
       ? "The hand comes back to midnight only at the <b>86,400th</b> step, having stopped on every second of the day once."
       : "The hand comes back to midnight at the <b>" + ordinal(q) + "</b> step, having cut the day into " + fmt(q) + " equal arcs of " + span(DAY / q) + ".";
 
-    cap2.innerHTML = "Fig. 2. The dial unrolled: one row for each count of marks, from 2 at the top to " + fmt(last) +
+    const list = (a) => a.length > 1 ? a.slice(0, -1).map(fmt).join(", ") + " and " + fmt(a[a.length - 1]) : fmt(a[0]);
+    cap2.innerHTML = flat
+      ? "Fig. 2. Not drawn: at " + t + " the hand " + (step ? "is back at midnight at its second step, so the dial is only ever cut in two equal halves" : "never leaves midnight") + ", and there is no making of the dial to unroll."
+      : "Fig. 2. The dial unrolled: one row for each count of marks, from 2 at the top to " + fmt(last) +
       ", midnight to midnight from left to right, the newest mark in blue, the row of Fig. 1 ruled; a click on a row shows it in Fig. 1. " +
       (last < 3 ? "" : "Of these " + fmt(last - 1) + " rows, " + fmt(r.three) + " have arcs of three lengths, " + fmt(r.two) + " of two" +
-        (last - 1 - r.three - r.two ? ", and " + fmt(last - 1 - r.three - r.two) + " of one" : "") + "; none has more.") +
+        (last - 1 - r.three - r.two ? ", and " + fmt(last - 1 - r.three - r.two) + " of one" : "") + "; none has more. ") +
+      (r.twos.length && r.twos.length <= 16 ? "The rows of two lengths, which have no middle shade, are those of " + list(r.twos) + " marks." : "") +
       (q <= ROWS && step ? " The last row is the dial at the " + ordinal(q) + " mark, where the hand is about to return to midnight." : "");
 
     const url = new URL(location.href);
