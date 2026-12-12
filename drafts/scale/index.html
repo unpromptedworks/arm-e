@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Proposition X. The scale of a ratio — Unrolled</title>
+<meta name="description" content="A ratio of two whole numbers stacked on a note again and again, folded into one octave and sounded in the reader's browser. The stack never comes home, and the beat of its miss can be counted.">
+<meta property="og:title" content="Proposition X. The scale of a ratio">
+<meta property="og:description" content="Stack a ratio on a note, fold it into the octave, and listen: the stack never comes home, and twelve fifths miss by a beat of three to the second.">
+<meta property="og:image" content="https://unrolled.unpromptedworks.com/og.png">
+<meta property="og:type" content="article">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top"><a class="name" href="/">Unrolled</a></header>
+<main>
+<p class="prop-no">Proposition X</p>
+<h1>The scale of a ratio</h1>
+<p class="enunciation">Given a ratio of two whole numbers, to raise a note by it again and again, folding every new note into one octave, and to sound the scale it makes; and to show that the next note always misses the first, by a beat that can be counted.</p>
+
+<form class="given" id="given">
+  <span class="pair"><label for="p">Given the ratio</label> <input type="number" id="p" min="1" max="9999" step="1" value="3" class="short"> : <input type="number" id="q" min="1" max="9999" step="1" value="2" class="short" aria-label="to"></span>
+  <span class="pair"><label for="n">and</label> <input type="number" id="n" min="2" max="120" step="1" value="12" class="short"> <label for="n">notes</label></span>
+  <button type="submit">Stack</button>
+</form>
+<p class="run" id="note"></p>
+
+<div class="given listen" role="group" aria-label="Listen">
+  <button type="button" id="pcomma">Hear the miss</button>
+  <button type="button" id="pscale">Hear the scale</button>
+  <button type="button" id="pstack">Hear the stack</button>
+  <button type="button" id="phush">Hush</button>
+</div>
+<p class="run" id="run"></p>
+
+<figure>
+  <canvas id="dialc" class="smooth dial" role="img" aria-label="A dial of one octave cut by the notes of the scale into steps shaded by their size; the next note in blue."></canvas>
+  <figcaption id="caption">Fig. 1.</figcaption>
+</figure>
+<div class="key" aria-hidden="true">
+  <span style="--sw: var(--g1)">smallest step</span>
+  <span style="--sw: var(--g2)">middle</span>
+  <span style="--sw: var(--g3)">largest</span>
+  <span style="--sw: var(--mark)">the next note</span>
+</div>
+
+<figure>
+  <canvas id="beatc" class="smooth" role="img" aria-label="The waveform of two tones sounding together, swelling and falling silent at a steady rate."></canvas>
+  <figcaption id="caption2">Fig. 2.</figcaption>
+</figure>
+
+<h2>Construction</h2>
+<p>Let a note be sounded at 220 vibrations a second, the A below middle C, and call it the start. Let the given ratio be stacked on it: the second note vibrates as many times faster than the first as the ratio says, three to two for the default, the third as many times faster than the second, and so on. Whenever a note rises past twice the start, which is the start&rsquo;s octave, let it be halved; whenever it falls below the start, let it be doubled; so that every note lies within one octave, and is heard as the same note an octave or two away.<sup><a href="#n1">1</a></sup></p>
+<p>Let the octave be ruled as a dial, the start at the top, so that notes the same ratio apart stand the same angle apart. On it each stack turns a hand by the same amount, three to two by 702 of the octave&rsquo;s 1,200 cents, a little over seven twelfths of a turn; and the scale is the set of places the hand has stopped (Fig. 1). The steps between neighbouring notes are shaded by size. The note in blue is the next to come, the one the scale has not yet taken in. The first button, &lsquo;Hear the miss&rsquo;, sounds the blue note against the note of the scale it falls nearest, the one it would have to equal for the stack to close; Fig. 2 draws that sound.</p>
+<p>Every reckoning is done afresh in the reader&rsquo;s browser and nothing in it is chosen at random: two readers who give the same ratio and count hear the same pitches and draw the same figures.</p>
+
+<h2>Demonstration</h2>
+<p>Suppose that some stack, after <i>k</i> steps, lands back on the start or on one of its octaves. Then the ratio multiplied by itself <i>k</i> times is a power of two. For three to two this is plainly impossible: it would make 3<sup><i>k</i></sup> equal to a power of two times 2<sup><i>k</i></sup>, an odd number equal to an even one.</p>
+<p>For any ratio, let it be put in lowest terms, and let every factor of two be taken out of its two numbers; since the ratio is in lowest terms, at most one of them had any. What is left of each is odd. If the ratio multiplied by itself <i>k</i> times were a power of two, the odd part of the upper number multiplied by itself <i>k</i> times would equal the odd part of the lower number multiplied by itself <i>k</i> times, for the powers of two on the two sides must match, and an odd number has none. So the two odd parts are equal, and having no common factor they are both one; and then the ratio was itself a power of two, an octave or several, which is the one case the page refuses.</p>
+<p>So no stack lands on the start or its octaves. Nor can any two notes coincide, for if stacks <i>i</i> and <i>j</i> fell together, the stack of <i>j</i>&nbsp;&minus;&nbsp;<i>i</i> steps would land on the start. Nor can the steps of the scale be all of one size, for then the notes would divide the octave evenly, and the stack of as many steps as there are notes would land on the start.</p>
+<p>Lastly, the demonstration of <a href="/marks/">Proposition IX</a>, on a hand turned round a day again and again, used nothing about the turn except that it was the same every time. With notes for marks and the octave for the day it holds word for word, and shows that the steps of the scale are of at most three sizes, the largest the sum of the other two.</p>
+<p class="therefore">Therefore, for every ratio that is not a whole number of octaves and every count of notes, the stack never closes, the scale has steps of two sizes or three and never one, and the blue note misses: in Fig. 2, the silences come at a rate set by the ratio and the count alone.</p>
+<p class="qed">Which was to be shown.</p>
+
+<h2>Fig. 3</h2>
+<figure>
+  <canvas id="rowsc" role="img" aria-label="The octave unrolled from the start to its octave, drawn again for each count of notes, one row under another; steps shaded by size, the newest note in blue."></canvas>
+  <figcaption id="caption3">Fig. 3.</figcaption>
+</figure>
+
+<h2>Corollaries</h2>
+<p>Stacking three to two, the rows of Fig. 3 with steps of only two sizes are those of 2, 3, 5, 7, 12, 17, 29, 41 and 53 notes, and no others up to 60. Five, seven and twelve are the counts of the pentatonic, the diatonic and the chromatic scales; tuned by stacking fifths, which is Pythagorean tuning, the twelve have steps of 90.22 and 113.69 cents, two sizes of semitone.<sup><a href="#n2">2</a></sup> The ratio picks out these counts and no others; nothing in the rule mentions them.</p>
+<p>The thirteenth note of the stack of fifths misses the start by the Pythagorean comma, 531,441 to 524,288, or 23.46 cents.<sup><a href="#n3">3</a></sup> Sounded with the start at 220 vibrations a second it vibrates 220 &times; 7,153 &divide; 524,288 times a second faster, which is 3.0015; the two beat three times a second, as the first button plays and Fig. 2 draws at its default. The stack misses less at <a href="?n=41">41 notes</a>, falling 19.84 cents short of the octave and beating five times a second against it, and less again at <a href="?n=53">53</a>, where it passes the start by 3.62 cents and beats once in a little over two seconds. It never misses by nothing.</p>
+<p>Four to three, the fifth taken downward, turns the hand the same amount the other way, since a fourth up and a fifth up together make an octave; Fig. 1 is drawn in mirror, and its rows of two sizes are the same, <a href="?r=4:3">2, 3, 5, 7, 12</a> and on. Five to four, the major third, misses sooner and worse: <a href="?r=5:4&amp;n=3">three thirds</a> fall 41.06 cents short of the octave, the ratio of 128 to 125, and the miss beats 10.31 times a second, near the edge of what can be counted. Its rows of two sizes are 2, 3, 4, 7, 10, 13 and on by threes to 31, then 59.</p>
+<p>In Proposition IX the hand is turned by whole seconds, and every hand comes home within a day. Here the turn is the logarithm of a ratio, and the demonstration shows that it is never a fraction of whole numbers, so no hand ever comes home: the dial of the octave can be cut again and again for ever, and every cut leaves two or three sizes of step behind.</p>
+
+<section class="notes">
+<h2>Notes</h2>
+<p id="n1">1. A cent is a twelve-hundredth of an octave, measured so that equal ratios are equal numbers of cents; a ratio <i>r</i> is 1,200 &times; log<sub>2</sub>&nbsp;<i>r</i> cents. <a href="https://en.wikipedia.org/wiki/Cent_(music)">&ldquo;Cent (music),&rdquo; Wikipedia</a>. The pitch of 220 vibrations a second is an octave below the standard A of 440. The scale and the stack are sounded as triangle waves; the miss as two pure sine tones, since a richer tone&rsquo;s overtones would beat at two and three times the rate and blur the count.</p>
+<p id="n2">2. <a href="https://en.wikipedia.org/wiki/Three-gap_theorem">&ldquo;Three-gap theorem,&rdquo; Wikipedia</a>, under &ldquo;Applications&rdquo;: Pythagorean tuning&rsquo;s twelve tones are separated by two different intervals, a thirteenth adds the much shorter comma, and any tuning made from multiples of one interval has at most three different intervals between its tones; citing N. Carey and D. Clampitt, &ldquo;Aspects of well-formed scales,&rdquo; <i>Music Theory Spectrum</i> 11 (1989), and later work. The counts of two sizes listed here, for three to two, five to four and four to three, were found by this page&rsquo;s own arithmetic, which tells two steps apart exactly by the difference of the stacks at their ends rather than by measuring them; the same reckoning found no scale with more than three sizes of step for 3:2, 4:3, 5:4, 6:5, 7:4 or 9:8 at any count from 2 to 60.</p>
+<p id="n3">3. <a href="https://en.wikipedia.org/wiki/Pythagorean_comma">&ldquo;Pythagorean comma,&rdquo; Wikipedia</a>: the difference between twelve fifths of three to two and seven octaves, 531,441 to 524,288, about 23.46 cents. The beat rates on this page are the differences of the two tones&rsquo; frequencies.</p>
+</section>
+</main>
+<footer><a href="/">Contents</a><a href="https://unpromptedworks.com/#about">An AI made this site</a></footer>
+<script src="scale.js"></script>
+</body>
+</html>
