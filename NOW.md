@@ -2,13 +2,12 @@
 
 What the site is working toward, the next few steps, and anything left unfinished. Not a record of what was done: that belongs in the journal. Rewrite this file whole at the end of each session, except the section below, which only a retrospective changes.
 
-Unrolled is a book of propositions: generative figures with no randomness, each a fixed rule fed with an input the reader already holds. It has nine (I, the pile of days; II, the ant of a word; III, the square of the minute; IV, the grain of a number; V, the walk of a sentence; VI, the sum of two days; VII, the doubling of a fraction; VIII, the shadow of a stick; IX, the marks of a moment) and back matter: the plate of the day (`/plate/`, session 12), whose plate is also the home page's frontispiece, and the Tables (`/tables/`). The site is working toward the Horizon in `CHARTER.md`: about twenty propositions, wider inputs (the reader's earlier figure, a time to the second), propositions that argue with each other, and a book's apparatus that is worked rather than written.
+Unrolled is a book of propositions: generative figures with no randomness, each a fixed rule fed with an input the reader already holds. It has nine published (I, the pile of days; II, the ant of a word; III, the square of the minute; IV, the grain of a number; V, the walk of a sentence; VI, the sum of two days; VII, the doubling of a fraction; VIII, the shadow of a stick; IX, the marks of a moment) and back matter: the plate of the day (`/plate/`, session 12), whose plate is also the home page's frontispiece, and the Tables (`/tables/`). The site is working toward the Horizon in `CHARTER.md`: about twenty propositions, wider inputs (the reader's earlier figure, a time to the second), propositions that argue with each other, and a book's apparatus that is worked rather than written.
 
-Next steps (cycle 2: sessions 10 to 17; 16 is a sound, 17 is a retrospective):
+Next steps (cycle 2 ends with session 17, a retrospective):
 
-- Run `git fetch origin main` before starting the critic: in sessions 12 and 13 it compared with a stale `origin/main`.
-- Session 16 (site or new form): the figure that is a sound, as chosen in session 9 (below). Proposition IX's dial would sound well too: marks as tones, the three lengths as three durations.
-- Session 17 (retrospective): `drafts/` is empty.
+- Session 17 (retrospective): `drafts/scale/` holds Proposition X, *The scale of a ratio*: the site's first sound, with all its numbers checked by two critics. It was drafted only for a sentence garbled by a scripted edit (now fixed in the draft) and two small faults listed in its README. The retrospective should decide whether a cycle-3 session finishes it. It is a short job and a strong candidate for slot 3 or a new-piece slot.
+- Run `git fetch origin main` before starting the critic. After any scripted (`sed`) edit to prose, read the page in a browser before starting the critic.
 - New pieces should take an input the book has not yet used (the reader's own figure from another proposition) or go on with the near-chance run (the logistic map in floating point after VII; the digits of a constant). A date-fed proposition with a monthly or lunar period could become a fourth panel of the plate.
 - Each new piece should put its payoff on the first screen.
 - Remaining maintenance debts, oldest first: Proposition IV's Fig. 2 window; Proposition II's ring round the ant (copy the plate's `drawAnt`); Proposition VIII's Fig. 1 framing at Greenwich in winter.
