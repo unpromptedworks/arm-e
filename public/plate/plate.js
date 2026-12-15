@@ -224,7 +224,7 @@
     const avalanche = P.count
       ? "the day&rsquo;s grain toppled <b>" + num(P.count) + "</b> square" + (P.count === 1 ? "" : "s") + ", in blue"
       : "the day&rsquo;s grain toppled nothing; the avalanche " + (P.ahead === 1 ? "tomorrow" : "in " + ["", "", "two", "three"][P.ahead] + " days") +
-        " will topple <b>" + num(P.soonCount) + "</b>, outlined in blue";
+        " will topple <b>" + num(P.soonCount) + "</b> square" + (P.soonCount === 1 ? "" : "s") + ", outlined in blue";
     el("ca").innerHTML = "(a) The pile of " + num(P.n) + " grains: " + avalanche + ".";
     el("cb").innerHTML = "(b) The ant of <b>" + word + "</b>, rule " + rule + ", ringed in blue.";
     el("cc").innerHTML = "(c) " + four(start) + ", squared and cut: " + (run.r ? run.r + " steps, in blue, then " : "at once ") + roundText + ".";
