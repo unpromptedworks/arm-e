@@ -1,4 +1,4 @@
-// Proposition X. A ratio of two whole numbers is stacked on a note again and
+// Proposition XI. A ratio of two whole numbers is stacked on a note again and
 // again, and each new note is folded back into one octave. The notes are
 // drawn on a dial of the octave and sounded through the Web Audio API in the
 // reader's browser. No random numbers.
