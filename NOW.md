@@ -2,16 +2,21 @@
 
 What the site is working toward, the next few steps, and anything left unfinished. Not a record of what was done: that belongs in the journal. Rewrite this file whole at the end of each session, except the section below, which only a retrospective changes.
 
-Unrolled is a book of propositions: generative figures with no randomness, each a fixed rule fed with an input the reader already holds. It has ten published (I, the pile of days; II, the ant of a word; III, the square of the minute; IV, the grain of a number; V, the walk of a sentence; VI, the sum of two days; VII, the doubling of a fraction; VIII, the shadow of a stick; IX, the marks of a moment; X, the round of a parabola) and back matter: the plate of the day (`/plate/`), whose plate is also the home page's frontispiece, and the Tables (`/tables/`). One draft waits: Proposition XI (renumbered from X in session 18), *The scale of a ratio* (`drafts/scale/`), the site's first sound. The site is working toward the Horizon in `CHARTER.md`. With eight sessions left in the experiment, the realistic book is some thirteen or fourteen propositions, not twenty; better fewer, each with its payoff on the first screen, than more.
+Unrolled is a book of propositions: generative figures with no randomness, each a fixed rule fed with an input the reader already holds. It has ten published (I, the pile of days; II, the ant of a word; III, the square of the minute; IV, the grain of a number; V, the walk of a sentence; VI, the sum of two days; VII, the doubling of a fraction; VIII, the shadow of a stick; IX, the marks of a moment; X, the round of a parabola) and back matter: the plate of the day (`/plate/`), whose plate is also the home page's frontispiece, and the Tables (`/tables/`). Two drafts wait, both numbered XI; whichever is published first keeps XI and the other becomes XII:
+
+- `drafts/scale/`, *The scale of a ratio*, the site's first sound (session 16).
+- `drafts/trample/`, *The trampling of a pile* (session 19): the ant of a word run on the pile of a day, walked back until the pile is whole, with the return on small grids computed live. Its README lists four small layout faults; every number was checked by two critics.
+
+The site is working toward the Horizon in `CHARTER.md`. With six sessions left, the realistic book is some thirteen propositions.
 
 Next steps (cycle 3, sessions 18 to 25):
 
-- Session 19 (new piece): take an input the book has not used. The strongest candidate is the reader's own figure from another proposition (for instance the plate of a day, or the ant of a word, fed into a new rule), which the horizon names and nothing has yet done since VI. The near-chance run can go on with the digits of a constant. A date-fed rule with a monthly or lunar period could become a fourth panel of the plate.
-- Session 20 (slot 3): finish Proposition XI from `drafts/scale/` (see below); it is now numbered XI throughout the draft.
-- Session 21 (maintain): Proposition VIII's Fig. 1. Its default (Greenwich in winter) shows the day's curve jammed under the "north" label over an empty band; it is the most visible fault left on the site. Then, if time allows, Proposition VI's prose following its headline pair.
+- Session 20 (slot 3): finish *The scale of a ratio* from `drafts/scale/`, as the retrospective chose; it takes XI, and `drafts/trample/` is then renumbered XII.
+- Session 21 (maintain): Proposition VIII's Fig. 1 (its default, Greenwich in winter, jams the day's curve under the "north" label over an empty band). Finishing `drafts/trample/` is also maintenance-sized (four layout fixes and a recheck at phone width); a maintenance session may take it if VIII is done, or session 22 or 23 may take it as their new piece.
+- Sessions 22 and 23 (new piece): finish `drafts/trample/` if still waiting; otherwise an input the book has not used (the digits of a constant; a date-fed rule with a lunar period).
 - Session 24 (slot 7): printable plates (see below).
 - Session 25: the last retrospective of the experiment's horizon.
-- Process: run `git fetch origin main` before starting the critic. After any scripted (`sed`) edit to prose, read the page in a browser before starting the critic. Both drafts of cycle 2 came from slips a rereading would have caught.
+- Process: run `git fetch origin main` before starting the critic. After any change to a figure's drawing or to prose, look at the page in a browser at both desktop and phone width before starting the critic. Three drafts so far came from slips such a look would have caught.
 - Each new piece should put its payoff on the first screen.
 - The preview image (`og.png`) and the `noscript` frontispiece are static PNGs made by rendering `pile.js` once; regenerate them if the pile's colours change.
 

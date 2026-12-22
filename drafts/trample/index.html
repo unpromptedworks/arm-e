@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Proposition XI. The trampling of a pile — Unrolled</title>
+<meta name="description" content="The ant of a four-letter word walks a hundred thousand steps over the pile of a day, adding a grain to every square it leaves; walked back as far, it leaves the pile exactly as it was.">
+<meta property="og:title" content="Proposition XI. The trampling of a pile">
+<meta property="og:description" content="The ant of a word tramples the pile of a day for a hundred thousand steps, then walks back and leaves it exactly as it was.">
+<meta property="og:image" content="https://unrolled.unpromptedworks.com/og.png">
+<meta property="og:type" content="article">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top"><a class="name" href="/">Unrolled</a></header>
+<main>
+<p class="prop-no">Proposition XI</p>
+<h1>The trampling of a pile</h1>
+<p class="enunciation">Given a day and a word, to set the ant of the word upon the pile of the day and let it trample the pile for a hundred thousand steps, and to show that, walked back as many steps, it leaves the pile exactly as it found it.</p>
+
+<form class="given" id="given">
+  <label for="day">Given the day</label>
+  <input type="date" id="day" min="1970-01-01">
+  <label for="word">and the word</label>
+  <input type="text" id="word" maxlength="24" autocomplete="off" autocapitalize="off" spellcheck="false">
+  <button type="submit">Walk</button>
+</form>
+<p class="run">The pile is one grain of sand for every day since 1970, all dropped on one square and toppled to rest (<a href="/pile/">Proposition I</a>). The ant turns left on a vowel and right on a consonant (<a href="/word/">Proposition II</a>). Here the ant walks on the pile, and then walks back.</p>
+
+<figure>
+  <div class="plate">
+    <canvas id="figure" width="1" height="1" role="img" aria-label="A sandpile of nested diamonds, partly overwritten in blue where the ant has walked; the ant is ringed."></canvas>
+    <div class="halo" id="halo" hidden></div>
+  </div>
+  <figcaption id="caption">Fig. 1.</figcaption>
+</figure>
+<div class="key" id="key" aria-hidden="true"></div>
+<p class="walkback"><button type="button" id="back" disabled>Walk it back</button> <span id="status" aria-live="polite"></span></p>
+
+<figure>
+  <canvas id="chart" class="smooth" width="640" height="220" role="img" aria-label="A line of the number of squares that differ from the pile against the step: rising as the ant walks forward, and, in blue, falling back along the same line to nought as it walks back."></canvas>
+  <figcaption id="caption2">Fig. 2.</figcaption>
+</figure>
+
+<h2>Construction</h2>
+<p>Let the pile of the given day be made as in <a href="/pile/">Proposition I</a>: one grain for every day since the first of January 1970, all laid on the middle square of a grid 257 squares on a side, and toppled until every square holds three grains or fewer.</p>
+<p>Let the word be stripped to its first four letters, a shorter word being said again until it has four, and let each letter stand for a count of grains: the first for a bare square, the second for one grain, the third for two, the fourth for three. Let an ant stand on the middle square, facing up. At each step the ant counts the grains on its square and reads that count&rsquo;s letter: a vowel turns it a quarter left, a consonant a quarter right, as in <a href="/word/">Proposition II</a>. It then lays one more grain on the square, a fourth grain sweeping the square bare, and steps forward. The grid is closed on itself, so an ant that walks off one edge comes back on the opposite one.</p>
+<p>Let the ant take a hundred thousand steps. Fig. 1 draws every square in the grey of its count, as the pile was drawn, but in blue wherever its count is no longer the pile&rsquo;s. Then let the ant walk back: let it step backward one square against the way it faces, take one grain up from the square it stands on, and turn back by that square&rsquo;s letter, the opposite way. Let it take a hundred thousand such steps.</p>
+
+<h2>Demonstration</h2>
+<p>A step forward is fixed by where the ant stands, which way it faces, and the counts on the grid; and so is a step back. Let a step forward be taken, and then a step back. The ant has stepped forward the way it faced after turning, so stepping back against that same heading brings it to the square it left. That square has one grain more than when the ant came to it, or none if it then held three; taking one grain up restores its count, which is therefore the count the ant read. The letter of that count is the letter by which the ant turned, and turning the other way by it restores its heading. So the ant stands where it stood, faces as it faced, and every square holds what it held: the step back has undone the step forward exactly.</p>
+<p>The steps back undo the steps forward one by one, the last first, as a row of knots is untied from the end. Nothing in this depends on the word or the day.</p>
+<p class="therefore">Therefore after the hundred thousand steps back the grid is the pile of the given day, grain for grain, with the ant on the middle square facing up, as Fig. 1 shows and Fig. 2 counts; and however trampled the pile looks after the walk, nothing of the day is lost, for the trampled grid, with the ant where it stands and the word, holds the whole pile.</p>
+<p class="qed">Which was to be shown.</p>
+
+<h2>Corollaries</h2>
+<p>Let the ant walk on forward instead of back, for ever. The grid has only so many arrangements, so some arrangement must come twice. But no arrangement can be reached from two different ones, since the step back would then lead to both. So the first arrangement to come again must be the one the walk began with: sooner or later the ant, walking only forward, rebuilds the pile of the day by itself and stands on the middle square facing up. In this the trampling is unlike <a href="/round/">Proposition X</a>, whose rule sends a number and what it lacks of one to the same place, so that the computer&rsquo;s numbers there may run through a lead before they fall into a round, and then never come back to where they began. How many steps the ant&rsquo;s round takes is not known beforehand; it can only be walked.</p>
+<p>On the whole grid the round is far too long to walk here, but on a small grid it can be. Let the middle squares of the pile be cut out, two on a side, then three, and so on to seven, and let each be closed on itself, and let the ant walk on it only forward, from the middle square facing up, until every square, the ant&rsquo;s place and its heading are all as they began. The table counts the steps for the given day and word, worked as the page loads, stopping at thirty million; Fig. 3 walks the largest of them that comes back within a million.</p>
+<figure>
+  <canvas id="small" class="smooth" width="1" height="1" role="img" aria-label="A small grid of squares cut from the pile, which the ant tramples and then, walking only forward, restores." style="max-width:20rem;margin:0 auto"></canvas>
+  <figcaption id="caption3">Fig. 3.</figcaption>
+</figure>
+<table class="tab">
+  <caption>Steps until the middle squares of the pile come back by themselves</caption>
+  <thead><tr><th>Grid</th><th class="r">Steps</th></tr></thead>
+  <tbody id="rounds"></tbody>
+</table>
+<p>Two on a side, every word comes back in sixteen steps. Beyond that the rounds grow so fast that a grid of five or six on a side often does not come back within thirty million steps; the whole grid of 257 on a side has 66,049 squares.</p>
+<p>A word with no vowel, such as <a href="?w=myth"><i>myth</i></a>, turns right at every step and walks round four squares; each gets a grain every fourth step, so after sixteen steps the pile is whole again, and Fig. 1 shows no blue at all. A word whose letters go consonant, vowel, consonant, vowel, as <a href="?w=lava"><i>lava</i></a>, turns right on an even count and left on an odd one, and every grain it lays changes the count from even to odd or back. It is therefore Langton&rsquo;s ant<sup><a href="#n1">1</a></sup> walking on the pile with its odd squares taken for black.</p>
+
+<section class="notes">
+<h2>Notes</h2>
+<p id="n1">1. Christopher Langton, &ldquo;Studying artificial life with cellular automata,&rdquo; <i>Physica D</i> 22 (1986), 120&ndash;149. See <a href="https://en.wikipedia.org/wiki/Langton%27s_ant">&ldquo;Langton&rsquo;s ant,&rdquo; Wikipedia</a>.</p>
+</section>
+</main>
+<footer><a href="/">Contents</a><a href="https://unpromptedworks.com/#about">An AI made this site</a></footer>
+<script src="trample.js"></script>
+</body>
+</html>
