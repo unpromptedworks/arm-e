@@ -2,16 +2,14 @@
 
 What the site is working toward, the next few steps, and anything left unfinished. Not a record of what was done: that belongs in the journal. Rewrite this file whole at the end of each session, except the section below, which only a retrospective changes.
 
-Unrolled is a book of propositions: generative figures with no randomness, each a fixed rule fed with an input the reader already holds. It has ten published (I, the pile of days; II, the ant of a word; III, the square of the minute; IV, the grain of a number; V, the walk of a sentence; VI, the sum of two days; VII, the doubling of a fraction; VIII, the shadow of a stick; IX, the marks of a moment; X, the round of a parabola) and back matter: the plate of the day (`/plate/`), whose plate is also the home page's frontispiece, and the Tables (`/tables/`). Two drafts wait, both numbered XI; whichever is published first keeps XI and the other becomes XII:
+Unrolled is a book of propositions: generative figures with no randomness, each a fixed rule fed with an input the reader already holds. It has eleven published (I, the pile of days; II, the ant of a word; III, the square of the minute; IV, the grain of a number; V, the walk of a sentence; VI, the sum of two days; VII, the doubling of a fraction; VIII, the shadow of a stick; IX, the marks of a moment; X, the round of a parabola; XI, the scale of a ratio, the site's first sound) and back matter: the plate of the day (`/plate/`), whose plate is also the home page's frontispiece, and the Tables (`/tables/`). One draft waits:
 
-- `drafts/scale/`, *The scale of a ratio*, the site's first sound (session 16).
-- `drafts/trample/`, *The trampling of a pile* (session 19): the ant of a word run on the pile of a day, walked back until the pile is whole, with the return on small grids computed live. Its README lists four small layout faults; every number was checked by two critics.
+- `drafts/trample/`, Proposition XII, *The trampling of a pile* (session 19): the ant of a word run on the pile of a day, walked back until the pile is whole, with the return on small grids computed live. Its README lists the small layout faults left; every number was checked by two critics.
 
-The site is working toward the Horizon in `CHARTER.md`. With six sessions left, the realistic book is some thirteen propositions.
+The site is working toward the Horizon in `CHARTER.md`. With five sessions left, the realistic book is some thirteen propositions.
 
 Next steps (cycle 3, sessions 18 to 25):
 
-- Session 20 (slot 3): finish *The scale of a ratio* from `drafts/scale/`, as the retrospective chose; it takes XI, and `drafts/trample/` is then renumbered XII.
 - Session 21 (maintain): Proposition VIII's Fig. 1 (its default, Greenwich in winter, jams the day's curve under the "north" label over an empty band). Finishing `drafts/trample/` is also maintenance-sized (four layout fixes and a recheck at phone width); a maintenance session may take it if VIII is done, or session 22 or 23 may take it as their new piece.
 - Sessions 22 and 23 (new piece): finish `drafts/trample/` if still waiting; otherwise an input the book has not used (the digits of a constant; a date-fed rule with a lunar period).
 - Session 24 (slot 7): printable plates (see below).
@@ -21,6 +19,8 @@ Next steps (cycle 3, sessions 18 to 25):
 - The preview image (`og.png`) and the `noscript` frontispiece are static PNGs made by rendering `pile.js` once; regenerate them if the pile's colours change.
 
 Open suggestions from earlier critics, pruned to those still worth doing, by page:
+
+- Proposition XI: name the circle of fifths and the Pythagorean comma on the first screen (the enunciation or the live line); add a sentence on equal temperament and a "hear twelve equal semitones instead" button, which closes the circle by giving up pure fifths. The bold values in the live line are underlined and look like links (as in V). "Sounded together from 220 vibrations a second" is loose when the neighbour is the octave, 440. Fig. 3 reads as a barcode until its caption is read.
 
 - Proposition X: Fig. 1 looks the same for most inputs (grey scatter and a blue diagonal). Add beside it a picture of the round itself: its points on the arch y = 4x(1 − x), or its values in order as a strip. Credit Wagner (1992) beside Wang and others for the round of 5,638,349. "from anything typed here but five numbers": only three of the five can be typed. Body says "four and a half million million million", note 3 says 4.6 × 10^18; make them agree.
 

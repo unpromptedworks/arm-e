@@ -1,4 +1,4 @@
-// Proposition XI. The ant of a four-letter word (Proposition II) let loose
+// Proposition XII. The ant of a four-letter word (Proposition II) let loose
 // on the pile of a day (Proposition I). Every square it leaves gets one more
 // grain, a fourth sweeping it bare. Each step can be undone, so the walk is
 // run forward and then backward until the day's pile is whole again.

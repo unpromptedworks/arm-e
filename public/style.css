@@ -156,3 +156,6 @@ table.tab.month tr.here .bar { background: var(--mark); }
 figure canvas.dial { max-width: min(20rem, 100%); margin: 0 auto; aspect-ratio: 1; }
 .nw { white-space: nowrap; }
 #rowsc { cursor: pointer; border-top: 1px solid var(--g1); border-bottom: 1px solid var(--g1); }
+.given input.short { width: 4.2em; text-align: center; }
+.given.listen { margin-top: -0.6rem; }
+#beatc { aspect-ratio: 100 / 28; }
