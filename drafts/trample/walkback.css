@@ -1,0 +1,5 @@
+.walkback { text-align: center; margin: -0.6rem 0 1.6rem; font-size: 1rem; }
+.walkback button { font: inherit; font-size: 0.95rem; color: var(--ink); background: transparent; border: 1px solid var(--rule); border-radius: 0; padding: 0.2rem 0.9rem; cursor: pointer; }
+.walkback button:hover:not(:disabled) { color: var(--mark); border-color: var(--mark); }
+.walkback button:disabled { color: var(--quiet); border-color: var(--g2); cursor: default; }
+.walkback span { font-style: italic; color: var(--mark); margin-left: 0.5rem; }
