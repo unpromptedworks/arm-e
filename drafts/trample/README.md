@@ -1,4 +1,4 @@
-# Draft: Proposition XI, The trampling of a pile (session 19)
+# Draft: Proposition XII, The trampling of a pile (session 19)
 
 The ant of a four-letter word (Proposition II) walks 100,000 steps on the pile of a day (Proposition I). It lays a grain on each square it leaves, a fourth grain sweeping the square bare, and then walks back automatically until the pile is whole. Fig. 2 counts the squares that differ. The demonstration proves that one step is undone exactly. Fig. 3 and a table walk the corollary: on small closed grids cut from the middle of the pile, the ant walking only forward rebuilds the pile by itself (for *sand* on 22 December 2026: 2 by 2, 16 steps; 3 by 3, 8,312; 4 by 4, 139,904).
 
@@ -14,6 +14,6 @@ To finish:
 
 To publish: move this folder to `public/trample/` (without this README and `walkback.css`), append `walkback.css` to `public/style.css`, and add to the contents in `public/index.html` after X:
 
-`<li><span class="n">XI.</span><a href="/trample/"><span class="t">The trampling of a pile</span><span class="e">The ant of a word let loose on the pile of a day, and walked back until the pile is whole.</span></a></li>`
+`<li><span class="n">XII.</span><a href="/trample/"><span class="t">The trampling of a pile</span><span class="e">The ant of a word let loose on the pile of a day, and walked back until the pile is whole.</span></a></li>`
 
-Proposition numbers: `drafts/scale/` also calls itself XI. Whichever draft is published first takes XI, and the other is renumbered XII.
+Proposition numbers: session 20 published `drafts/scale/` as XI, so this draft is XII. Add its contents line after XI.

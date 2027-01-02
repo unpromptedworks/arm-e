@@ -101,7 +101,8 @@
     canvas.width = W; canvas.height = H;
     const ctx = canvas.getContext("2d");
     ctx.fillStyle = css("--ground"); ctx.fillRect(0, 0, W, H);
-    const T = nx.beat < 3.5 ? 2 : Math.max(0.05, Math.min(2, 6 / nx.beat));
+    // at least a beat and a half, so that a silence falls in the window, up to 8 s
+    const T = nx.beat < 3.5 ? Math.max(2, Math.min(8, Math.ceil(1.5 / nx.beat))) : Math.max(0.05, Math.min(2, +(6 / nx.beat).toPrecision(2)));
     const pad = 18 * dpr, mid = (H - pad) / 2, amp = mid * 0.9, per = 64;
     ctx.fillStyle = css("--g3");
     for (let col = 0; col < W; col++) {
@@ -120,7 +121,7 @@
     ctx.fillStyle = css("--quiet"); ctx.font = Math.round(11.5 * dpr) + 'px "Old Standard", serif';
     ctx.textBaseline = "bottom"; ctx.textAlign = "left"; ctx.fillText("0", 0, H);
     ctx.textAlign = "right";
-    ctx.fillText((T >= 1 ? T.toFixed(0) : T >= 0.1 ? T.toFixed(1) : T.toFixed(2)) + " s", W, H);
+    ctx.fillText(String(T) + " s", W, H);
     return T;
   }
 
@@ -255,9 +256,10 @@
 
     drawDial(c1, a, n, s, nx, null);
     const T = drawBeat(c2, nx);
-    cap2.innerHTML = "Fig. 2. The sound of the first button, &lsquo;Hear the miss&rsquo;, drawn: the first " + (T >= 1 ? fmt(T) : T.toFixed(T >= 0.1 ? 1 : 2)) + " " + (T === 1 ? "second" : "seconds") +
+    cap2.innerHTML = "Fig. 2. The sound of the first button, &lsquo;Hear the miss&rsquo;, drawn: the first " + String(T) + " " + (T === 1 ? "second" : "seconds") +
       " of " + who + " (" + nx.f2.toFixed(2) + " vibrations a second) and the next note (" + nx.f1.toFixed(2) + ") sounding together, worked sample by sample. " +
-      "Where one is up as the other is down they cancel; the blue lines mark these silences, " + nx.beat.toFixed(2) + " to the second.";
+      (0.5 / nx.beat < T ? "Where one is up as the other is down they cancel; " + (1.5 / nx.beat < T ? "the blue lines mark these silences" : "the blue line marks the first silence") + ", " + nx.beat.toFixed(2) + " to the second." :
+        "They beat so slowly, " + nx.beat.toFixed(3) + " times a second, that the first silence, at " + (0.5 / nx.beat).toFixed(0) + " seconds, falls beyond the window.");
 
     const rr = drawRows(c3, a, n); rowH = rr.rh;
     const list = (x) => x.length > 1 ? x.slice(0, -1).map(fmt).join(", ") + " and " + fmt(x[x.length - 1]) : fmt(x[0]);
